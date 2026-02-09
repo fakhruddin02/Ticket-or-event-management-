@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Checkout - SuperShop</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec49",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102215",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#0d1b11] dark:text-gray-100 flex flex-col min-h-screen">
+    <!-- Top Navigation -->
+    <header
+        class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7f3ea] dark:border-white/10 px-8 lg:px-20 py-4 bg-white dark:bg-[#152e1c]">
+        <a href="index.html" class="flex items-center gap-4 text-[#0d1b11] dark:text-white">
+            <div class="size-8 text-primary">
+                <span class="material-symbols-outlined text-3xl">shopping_cart</span>
+            </div>
+            <h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">SuperShop</h2>
+        </a>
+        <div class="flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400">
+            <span class="material-symbols-outlined text-primary" style="font-size: 20px;">lock</span>
+            <span>Secure Checkout</span>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow flex justify-center w-full px-4 md:px-8 lg:px-20 py-8 lg:py-12">
+        <div class="w-full max-w-[1200px] flex flex-col lg:flex-row gap-8 lg:gap-16">
+            <!-- Left Column: Process & Forms -->
+            <div class="flex-1 flex flex-col gap-8">
+                <!-- Stepper / Breadcrumbs -->
+                <nav class="flex items-center gap-2 text-sm md:text-base">
+                    <a class="text-[#4c9a5f] hover:text-primary font-medium flex items-center gap-1 transition-colors"
+                        href="cart.html">
+                        <span class="material-symbols-outlined text-[18px]">check_circle</span> Cart
+                    </a>
+                    <span class="material-symbols-outlined text-gray-400 text-sm">chevron_right</span>
+                    <a class="text-primary font-bold flex items-center gap-1" href="#">
+                        <span
+                            class="bg-primary text-[#0d1b11] size-6 rounded-full flex items-center justify-center text-xs">2</span>
+                        Shipping
+                    </a>
+                    <span class="material-symbols-outlined text-gray-400 text-sm">chevron_right</span>
+                    <span class="text-gray-400 font-medium flex items-center gap-1">
+                        <span
+                            class="border border-gray-300 dark:border-gray-600 size-6 rounded-full flex items-center justify-center text-xs">3</span>
+                        Payment
+                    </span>
+                    <span class="material-symbols-outlined text-gray-400 text-sm">chevron_right</span>
+                    <span class="text-gray-400 font-medium flex items-center gap-1">
+                        <span
+                            class="border border-gray-300 dark:border-gray-600 size-6 rounded-full flex items-center justify-center text-xs">4</span>
+                        Review
+                    </span>
+                </nav>
+
+                <!-- Step Heading -->
+                <div class="flex flex-col gap-2">
+                    <h1
+                        class="text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em] text-[#0d1b11] dark:text-white">
+                        Shipping Address</h1>
+                    <p class="text-[#4c9a5f] dark:text-[#6cc581] text-base font-normal">Where should we deliver your
+                        fresh groceries?</p>
+                </div>
+
+                <!-- Forms -->
+                <form class="flex flex-col gap-6" id="checkout-form">
+                    <!-- Name Section -->
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <label class="flex flex-col flex-1 gap-2">
+                            <span class="text-[#0d1b11] dark:text-gray-200 text-sm font-semibold">First Name</span>
+                            <input id="first-name"
+                                class="form-input w-full rounded-lg border border-[#cfe7d5] dark:border-white/20 bg-white dark:bg-white/5 h-12 px-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all placeholder:text-gray-400 text-base"
+                                placeholder="John" type="text" />
+                        </label>
+                        <label class="flex flex-col flex-1 gap-2">
+                            <span class="text-[#0d1b11] dark:text-gray-200 text-sm font-semibold">Last Name</span>
+                            <input id="last-name"
+                                class="form-input w-full rounded-lg border border-[#cfe7d5] dark:border-white/20 bg-white dark:bg-white/5 h-12 px-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all placeholder:text-gray-400 text-base"
+                                placeholder="Doe" type="text" />
+                        </label>
+                    </div>
+
+                    <!-- Address Section -->
+                    <label class="flex flex-col gap-2">
+                        <span class="text-[#0d1b11] dark:text-gray-200 text-sm font-semibold">Street Address</span>
+                        <div class="relative">
+                            <span
+                                class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">home</span>
+                            <input id="address"
+                                class="form-input w-full rounded-lg border border-[#cfe7d5] dark:border-white/20 bg-white dark:bg-white/5 h-12 pl-11 pr-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all placeholder:text-gray-400 text-base"
+                                placeholder="123 Market St, Apt 4B" type="text" />
+                        </div>
+                    </label>
+
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <label class="flex flex-col flex-1 gap-2">
+                            <span class="text-[#0d1b11] dark:text-gray-200 text-sm font-semibold">City</span>
+                            <input id="city"
+                                class="form-input w-full rounded-lg border border-[#cfe7d5] dark:border-white/20 bg-white dark:bg-white/5 h-12 px-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all placeholder:text-gray-400 text-base"
+                                placeholder="New York" type="text" />
+                        </label>
+                        <label class="flex flex-col flex-1 gap-2">
+                            <span class="text-[#0d1b11] dark:text-gray-200 text-sm font-semibold">State /
+                                Province</span>
+                            <select id="state"
+                                class="form-select w-full rounded-lg border border-[#cfe7d5] dark:border-white/20 bg-white dark:bg-white/5 h-12 px-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-base appearance-none">
+                                <option>Select State</option>
+                                <option>New York</option>
+                                <option>California</option>
+                                <option>Texas</option>
+                            </select>
+                        </label>
+                        <label class="flex flex-col w-full md:w-32 gap-2">
+                            <span class="text-[#0d1b11] dark:text-gray-200 text-sm font-semibold">Zip Code</span>
+                            <input id="zip"
+                                class="form-input w-full rounded-lg border border-[#cfe7d5] dark:border-white/20 bg-white dark:bg-white/5 h-12 px-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all placeholder:text-gray-400 text-base"
+                                placeholder="10001" type="text" />
+                        </label>
+                    </div>
+
+                    <label class="flex flex-col gap-2">
+                        <span class="text-[#0d1b11] dark:text-gray-200 text-sm font-semibold">Phone Number</span>
+                        <div class="relative">
+                            <span
+                                class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">call</span>
+                            <input id="phone"
+                                class="form-input w-full rounded-lg border border-[#cfe7d5] dark:border-white/20 bg-white dark:bg-white/5 h-12 pl-11 pr-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all placeholder:text-gray-400 text-base"
+                                placeholder="(555) 123-4567" type="tel" />
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Required for delivery coordination.</p>
+                    </label>
+
+                    <!-- Delivery Slot -->
+                    <div class="pt-4">
+                        <h3 class="text-lg font-bold mb-4 dark:text-white">Delivery Time Slot</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer relative">
+                                <input checked class="peer sr-only delivery-slot" name="delivery_slot" type="radio"
+                                    value="tomorrow-morning" />
+                                <div
+                                    class="p-4 rounded-xl border border-[#cfe7d5] dark:border-white/20 bg-white dark:bg-white/5 peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:ring-1 peer-checked:ring-primary transition-all flex flex-col items-center justify-center gap-1 h-full">
+                                    <span class="font-bold text-[#0d1b11] dark:text-white">Tomorrow</span>
+                                    <span class="text-sm text-gray-500">9AM - 12PM</span>
+                                    <span class="text-xs font-bold text-primary mt-1">FREE</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer relative">
+                                <input class="peer sr-only delivery-slot" name="delivery_slot" type="radio"
+                                    value="tomorrow-afternoon" />
+                                <div
+                                    class="p-4 rounded-xl border border-[#cfe7d5] dark:border-white/20 bg-white dark:bg-white/5 peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:ring-1 peer-checked:ring-primary transition-all flex flex-col items-center justify-center gap-1 h-full">
+                                    <span class="font-bold text-[#0d1b11] dark:text-white">Tomorrow</span>
+                                    <span class="text-sm text-gray-500">2PM - 5PM</span>
+                                    <span class="text-xs font-bold text-primary mt-1">FREE</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer relative">
+                                <input class="peer sr-only delivery-slot" name="delivery_slot" type="radio"
+                                    value="express" />
+                                <div
+                                    class="p-4 rounded-xl border border-[#cfe7d5] dark:border-white/20 bg-white dark:bg-white/5 peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:ring-1 peer-checked:ring-primary transition-all flex flex-col items-center justify-center gap-1 h-full">
+                                    <span class="font-bold text-[#0d1b11] dark:text-white">In 2 Hours</span>
+                                    <span class="text-sm text-gray-500">Express</span>
+                                    <span class="text-xs font-bold text-[#0d1b11] dark:text-gray-300 mt-1">+$4.99</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="pt-4">
+                        <h3 class="text-lg font-bold mb-4 dark:text-white">Payment Method</h3>
+                        <div class="space-y-3">
+                            <label
+                                class="flex items-center gap-3 p-4 border-2 border-[#cfe7d5] dark:border-white/20 rounded-lg cursor-pointer hover:border-primary transition-colors">
+                                <input type="radio" name="payment" value="cash" checked
+                                    class="form-radio text-primary focus:ring-primary" />
+                                <span class="material-symbols-outlined text-primary">payments</span>
+                                <span class="font-medium">Cash on Delivery</span>
+                            </label>
+                            <label
+                                class="flex items-center gap-3 p-4 border-2 border-[#cfe7d5] dark:border-white/20 rounded-lg cursor-pointer hover:border-primary transition-colors">
+                                <input type="radio" name="payment" value="card"
+                                    class="form-radio text-primary focus:ring-primary" />
+                                <span class="material-symbols-outlined text-primary">credit_card</span>
+                                <span class="font-medium">Credit/Debit Card</span>
+                            </label>
+                            <label
+                                class="flex items-center gap-3 p-4 border-2 border-[#cfe7d5] dark:border-white/20 rounded-lg cursor-pointer hover:border-primary transition-colors">
+                                <input type="radio" name="payment" value="mobile"
+                                    class="form-radio text-primary focus:ring-primary" />
+                                <span class="material-symbols-outlined text-primary">smartphone</span>
+                                <span class="font-medium">Mobile Payment</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div
+                        class="flex items-center justify-between pt-6 border-t border-gray-100 dark:border-white/10 mt-2">
+                        <a class="text-[#0d1b11] dark:text-gray-300 font-medium hover:underline flex items-center gap-1"
+                            href="cart.html">
+                            <span class="material-symbols-outlined text-sm">arrow_back</span> Return to Cart
+                        </a>
+                        <button onclick="placeOrder()"
+                            class="bg-primary hover:bg-green-400 text-[#0d1b11] font-bold py-3 px-8 rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-2"
+                            type="button">
+                            Place Order
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Column: Order Summary (Sticky) -->
+            <div class="w-full lg:w-[400px] flex-shrink-0">
+                <div class="lg:sticky lg:top-8 flex flex-col gap-6">
+                    <div
+                        class="bg-white dark:bg-[#152e1c] rounded-xl border border-[#e7f3ea] dark:border-white/10 shadow-sm overflow-hidden">
+                        <div
+                            class="p-6 border-b border-[#e7f3ea] dark:border-white/10 bg-[#f8fcf9] dark:bg-white/5 flex justify-between items-center">
+                            <h3 class="text-xl font-bold text-[#0d1b11] dark:text-white">Order Summary</h3>
+                            <span class="text-sm text-gray-500 dark:text-gray-400" id="item-count">0 Items</span>
+                        </div>
+
+                        <!-- Cart Items -->
+                        <div class="p-6 flex flex-col gap-4 max-h-[300px] overflow-y-auto" id="checkout-items">
+                            <!-- Items will be loaded here -->
+                        </div>
+
+                        <!-- Calculations -->
+                        <div class="p-6 border-t border-[#e7f3ea] dark:border-white/10 flex flex-col gap-3">
+                            <div class="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+                                <span>Subtotal</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+                                <span>Shipping</span>
+                                <span class="text-primary font-medium" id="shipping">Free</span>
+                            </div>
+                            <div class="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+                                <span>Taxes</span>
+                                <span id="tax">$0.00</span>
+                            </div>
+                            <div class="h-px bg-[#e7f3ea] dark:bg-white/10 my-1"></div>
+                            <div class="flex justify-between text-lg font-bold text-[#0d1b11] dark:text-white">
+                                <span>Total</span>
+                                <span id="total">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="flex justify-center gap-6 text-gray-400 grayscale opacity-70">
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="material-symbols-outlined text-2xl">lock</span>
+                            <span class="text-[10px] uppercase font-bold tracking-wider">SSL Secure</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="material-symbols-outlined text-2xl">verified_user</span>
+                            <span class="text-[10px] uppercase font-bold tracking-wider">Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal"
+        class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#152e1c] rounded-2xl p-8 max-w-md w-full">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-primary text-4xl">check_circle</span>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">Order Placed!</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6">Your order has been successfully placed.</p>
+                <div class="bg-gray-50 dark:bg-black/20 rounded-lg p-4 mb-6 text-left" id="receipt-details">
+                    <!-- Receipt will be shown here -->
+                </div>
+                <a href="index.html"
+                    class="w-full h-12 bg-primary hover:bg-primary/90 text-[#0d1b11] rounded-lg font-bold flex items-center justify-center gap-2 transition-all">
+                    <span class="material-symbols-outlined">home</span>
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple Footer -->
+    <footer
+        class="border-t border-[#e7f3ea] dark:border-white/10 py-8 text-center text-sm text-gray-500 dark:text-gray-400 bg-white dark:bg-[#152e1c]">
+        <div class="flex justify-center gap-6 mb-4">
+            <a class="hover:text-primary transition-colors" href="#">Refund policy</a>
+            <a class="hover:text-primary transition-colors" href="#">Shipping policy</a>
+            <a class="hover:text-primary transition-colors" href="#">Privacy policy</a>
+            <a class="hover:text-primary transition-colors" href="#">Terms of service</a>
+        </div>
+        <p>© 2024 SuperShop. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        function loadCheckout() {
+            const items = cart.getItems();
+            const container = document.getElementById('checkout-items');
+
+            if (items.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            document.getElementById('item-count').textContent = `${items.length} Items`;
+
+            container.innerHTML = items.map(item => `
+        <div class="flex gap-4">
+            <div class="size-16 rounded-lg bg-gray-100 dark:bg-white/10 flex-shrink-0 overflow-hidden relative">
+                <img alt="${item.name}" class="object-cover w-full h-full" src="${item.image_url || 'assets/placeholder.jpg'}"/>
+            </div>
+            <div class="flex-1 flex flex-col justify-center">
+                <div class="flex justify-between items-start">
+                    <h4 class="font-semibold text-sm text-[#0d1b11] dark:text-white">${item.name}</h4>
+                    <span class="font-bold text-sm text-[#0d1b11] dark:text-white">$${(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+                <p class="text-xs text-gray-500">${item.description || 'Fresh quality'}</p>
+                <p class="text-xs text-gray-500">Qty: ${item.quantity}</p>
+            </div>
+        </div>
+    `).join('');
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const subtotal = cart.getTotal();
+            const deliverySlot = document.querySelector('.delivery-slot:checked');
+            const shippingCost = deliverySlot && deliverySlot.value === 'express' ? 4.99 : 0;
+            const tax = subtotal * 0.08;
+            const total = subtotal + shippingCost + tax;
+
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('shipping').textContent = shippingCost > 0 ? `$${shippingCost.toFixed(2)}` : 'Free';
+            document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        async function placeOrder() {
+            const items = cart.getItems();
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            const customerName = `${firstName} ${lastName}`.trim() || 'Guest';
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            const deliverySlot = document.querySelector('.delivery-slot:checked').value;
+
+            const sale = {
+                customer_name: customerName,
+                payment_method: paymentMethod,
+                notes: `Delivery: ${deliverySlot}`,
+                items: items.map(item => ({
+                    product_id: item.id,
+                    quantity: item.quantity,
+                    price: item.price
+                }))
+            };
+
+            try {
+                const result = await SalesAPI.create(sale);
+
+                const modal = document.getElementById('success-modal');
+                const receipt = document.getElementById('receipt-details');
+
+                receipt.innerHTML = `
+            <p class="text-sm mb-2"><strong>Order ID:</strong> #${result.sale_id}</p>
+            <p class="text-sm mb-2"><strong>Customer:</strong> ${customerName}</p>
+            <p class="text-sm mb-2"><strong>Payment:</strong> ${paymentMethod}</p>
+            <p class="text-sm mb-2"><strong>Total:</strong> $${result.total_amount}</p>
+            <p class="text-sm"><strong>Date:</strong> ${new Date().toLocaleString()}</p>
+        `;
+
+                modal.classList.remove('hidden');
+                cart.clear();
+            } catch (error) {
+                alert('Error placing order: ' + error.message);
+            }
+        }
+
+        // Update shipping cost when delivery slot changes
+        document.querySelectorAll('.delivery-slot').forEach(radio => {
+            radio.addEventListener('change', updateSummary);
+        });
+
+        document.addEventListener('DOMContentLoaded', loadCheckout);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin Panel - SuperShop</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec49",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102215",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2e1f",
+                    },
+                    fontFamily: { "display": ["Work Sans", "sans-serif"] },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-[#0d1b11] dark:text-white font-display">
+    <header class="sticky top-0 z-50 bg-white dark:bg-[#1a2e1f] border-b border-[#e7f3ea] dark:border-[#2a4030]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between">
+                <div class="flex items-center gap-8">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary text-3xl">admin_panel_settings</span>
+                        <h1 class="text-xl font-bold">SuperShop Admin</h1>
+                    </a>
+                    <nav class="hidden md:flex items-center gap-6">
+                        <a href="#dashboard" class="text-sm font-medium text-primary">Dashboard</a>
+                        <a href="#products"
+                            class="text-sm font-medium hover:text-primary transition-colors">Products</a>
+                        <a href="#sales" class="text-sm font-medium hover:text-primary transition-colors">Sales</a>
+                        <a href="#inventory"
+                            class="text-sm font-medium hover:text-primary transition-colors">Inventory</a>
+                    </nav>
+                </div>
+                <a href="index.html"
+                    class="flex items-center gap-2 text-sm font-medium hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">storefront</span>
+                    View Store
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h1 class="text-3xl font-bold mb-8">Dashboard</h1>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white dark:bg-surface-dark rounded-xl p-6 border border-[#e7f3ea] dark:border-[#1a2e1f]">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-gray-500">Total Products</span>
+                    <span class="material-symbols-outlined text-primary">inventory_2</span>
+                </div>
+                <p class="text-3xl font-bold" id="stat-products">0</p>
+            </div>
+            <div class="bg-white dark:bg-surface-dark rounded-xl p-6 border border-[#e7f3ea] dark:border-[#1a2e1f]">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-gray-500">Total Sales</span>
+                    <span class="material-symbols-outlined text-primary">shopping_bag</span>
+                </div>
+                <p class="text-3xl font-bold" id="stat-sales">0</p>
+            </div>
+            <div class="bg-white dark:bg-surface-dark rounded-xl p-6 border border-[#e7f3ea] dark:border-[#1a2e1f]">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-gray-500">Revenue</span>
+                    <span class="material-symbols-outlined text-primary">attach_money</span>
+                </div>
+                <p class="text-3xl font-bold" id="stat-revenue">$0</p>
+            </div>
+            <div class="bg-white dark:bg-surface-dark rounded-xl p-6 border border-[#e7f3ea] dark:border-[#1a2e1f]">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-gray-500">Low Stock</span>
+                    <span class="material-symbols-outlined text-yellow-500">warning</span>
+                </div>
+                <p class="text-3xl font-bold" id="stat-lowstock">0</p>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="bg-white dark:bg-surface-dark rounded-xl border border-[#e7f3ea] dark:border-[#1a2e1f] mb-8">
+            <div class="border-b border-[#e7f3ea] dark:border-[#1a2e1f]">
+                <nav class="flex gap-8 px-6">
+                    <button onclick="showTab('products')"
+                        class="tab-btn py-4 border-b-2 border-primary text-primary font-medium">Products</button>
+                    <button onclick="showTab('sales')"
+                        class="tab-btn py-4 border-b-2 border-transparent hover:text-primary transition-colors">Sales</button>
+                    <button onclick="showTab('inventory')"
+                        class="tab-btn py-4 border-b-2 border-transparent hover:text-primary transition-colors">Inventory</button>
+                </nav>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products-tab" class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold">Products</h2>
+                    <button onclick="showAddProductModal()"
+                        class="flex items-center gap-2 h-10 px-4 bg-primary hover:bg-primary/90 text-[#0d1b11] rounded-lg font-bold transition-all">
+                        <span class="material-symbols-outlined text-[20px]">add</span>
+                        Add Product
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 dark:bg-black/20">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Product</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Category</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Price</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Stock</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table" class="divide-y divide-gray-200 dark:divide-gray-700">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sales Tab -->
+            <div id="sales-tab" class="p-6 hidden">
+                <h2 class="text-xl font-bold mb-6">Recent Sales</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 dark:bg-black/20">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium">ID</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Customer</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Payment</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Total</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sales-table" class="divide-y divide-gray-200 dark:divide-gray-700">
+                            <!-- Sales will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inventory Tab -->
+            <div id="inventory-tab" class="p-6 hidden">
+                <h2 class="text-xl font-bold mb-6">Inventory Status</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 dark:bg-black/20">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Product</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Stock</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Status</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-table" class="divide-y divide-gray-200 dark:divide-gray-700">
+                            <!-- Inventory will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+    <script>
+        async function loadDashboard() {
+            try {
+                const [products, sales, inventory] = await Promise.all([
+                    ProductsAPI.getAll(),
+                    SalesAPI.getAll(),
+                    InventoryAPI.getStatus()
+                ]);
+
+                document.getElementById('stat-products').textContent = products.length;
+                document.getElementById('stat-sales').textContent = sales.length;
+
+                const revenue = sales.reduce((sum, sale) => sum + parseFloat(sale.total_amount || 0), 0);
+                document.getElementById('stat-revenue').textContent = `$${revenue.toFixed(2)}`;
+
+                const lowStock = inventory.filter(item => item.status === 'low' || item.status === 'out').length;
+                document.getElementById('stat-lowstock').textContent = lowStock;
+
+                loadProducts(products);
+                loadSales(sales);
+                loadInventory(inventory);
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        function loadProducts(products) {
+            const table = document.getElementById('products-table');
+            table.innerHTML = products.map(product => `
+        <tr>
+            <td class="px-4 py-3">${product.name}</td>
+            <td class="px-4 py-3">${product.category_name || 'N/A'}</td>
+            <td class="px-4 py-3">$${parseFloat(product.price).toFixed(2)}</td>
+            <td class="px-4 py-3">${product.stock_quantity}</td>
+            <td class="px-4 py-3">
+                <button onclick="editProduct(${product.id})" class="text-primary hover:text-primary/80 mr-2">
+                    <span class="material-symbols-outlined text-[20px]">edit</span>
+                </button>
+                <button onclick="deleteProduct(${product.id})" class="text-red-500 hover:text-red-600">
+                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+        }
+
+        function loadSales(sales) {
+            const table = document.getElementById('sales-table');
+            table.innerHTML = sales.slice(0, 20).map(sale => `
+        <tr>
+            <td class="px-4 py-3">#${sale.id}</td>
+            <td class="px-4 py-3">${sale.customer_name || 'Guest'}</td>
+            <td class="px-4 py-3">${sale.payment_method}</td>
+            <td class="px-4 py-3 font-bold text-primary">$${parseFloat(sale.total_amount).toFixed(2)}</td>
+            <td class="px-4 py-3">${new Date(sale.sale_date).toLocaleDateString()}</td>
+        </tr>
+    `).join('');
+        }
+
+        function loadInventory(inventory) {
+            const table = document.getElementById('inventory-table');
+            table.innerHTML = inventory.map(item => {
+                const statusColors = {
+                    'in': 'text-green-600 bg-green-100',
+                    'low': 'text-yellow-600 bg-yellow-100',
+                    'out': 'text-red-600 bg-red-100'
+                };
+                return `
+            <tr>
+                <td class="px-4 py-3">${item.product_name}</td>
+                <td class="px-4 py-3">${item.stock_quantity}</td>
+                <td class="px-4 py-3">
+                    <span class="px-2 py-1 rounded text-xs font-medium ${statusColors[item.status]}">
+                        ${item.status.toUpperCase()}
+                    </span>
+                </td>
+                <td class="px-4 py-3">
+                    <button onclick="updateStock(${item.product_id})" class="text-primary hover:text-primary/80">
+                        Update Stock
+                    </button>
+                </td>
+            </tr>
+        `;
+            }).join('');
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('[id$="-tab"]').forEach(tab => tab.classList.add('hidden'));
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-primary', 'text-primary');
+                btn.classList.add('border-transparent');
+            });
+            event.target.classList.add('border-primary', 'text-primary');
+            event.target.classList.remove('border-transparent');
+        }
+
+        function showAddProductModal() {
+            alert('Add Product functionality - would open modal');
+        }
+
+        function editProduct(id) {
+            alert(`Edit product ${id}`);
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Delete this product?')) {
+                ProductsAPI.delete(id).then(() => location.reload());
+            }
+        }
+
+        function updateStock(id) {
+            const newStock = prompt('Enter new stock quantity:');
+            if (newStock !== null) {
+                InventoryAPI.updateStock(id, parseInt(newStock)).then(() => location.reload());
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadDashboard);
+    </script>
+</body>
+
+</html>

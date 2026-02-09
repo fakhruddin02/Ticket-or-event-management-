@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Shopping Cart - SuperShop</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec49",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102215",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2e1f",
+                    },
+                    fontFamily: { "display": ["Work Sans", "sans-serif"] },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-[#0d1b11] dark:text-white font-display">
+    <!-- Header -->
+    <header
+        class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-[#e7f3ea] dark:border-[#1a2e1f]">
+        <div class="px-4 md:px-10 py-3 max-w-[1440px] mx-auto">
+            <div class="flex items-center justify-between gap-4">
+                <a href="index.html" class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary" style="font-size: 32px;">shopping_cart</span>
+                    <h2 class="text-xl font-black hidden sm:block">SuperShop</h2>
+                </a>
+                <nav class="hidden lg:flex items-center gap-6">
+                    <a href="index.html" class="text-sm font-medium hover:text-primary transition-colors">Home</a>
+                    <a href="catalog.html" class="text-sm font-medium hover:text-primary transition-colors">Products</a>
+                    <a href="admin.html" class="text-sm font-medium hover:text-primary transition-colors">Admin</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1280px] mx-auto px-4 md:px-10 py-8">
+        <!-- Breadcrumbs -->
+        <nav class="flex gap-2 text-sm mb-6">
+            <a href="index.html" class="text-[#4c9a5f] hover:underline">Home</a>
+            <span class="text-[#4c9a5f]">/</span>
+            <span class="text-[#0d1b11] dark:text-white font-medium">Shopping Cart</span>
+        </nav>
+
+        <h1 class="text-3xl font-bold mb-8">Shopping Cart</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Cart Items -->
+            <div class="lg:col-span-2">
+                <div class="bg-white dark:bg-surface-dark rounded-xl border border-[#e7f3ea] dark:border-[#1a2e1f] p-6"
+                    id="cart-items-container">
+                    <!-- Cart items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-1">
+                <div
+                    class="bg-white dark:bg-surface-dark rounded-xl border border-[#e7f3ea] dark:border-[#1a2e1f] p-6 sticky top-24">
+                    <h2 class="text-xl font-bold mb-6">Order Summary</h2>
+
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600 dark:text-gray-400">Subtotal (<span
+                                    id="summary-item-count">0</span> items)</span>
+                            <span class="font-medium" id="summary-subtotal">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600 dark:text-gray-400">Shipping</span>
+                            <span class="font-medium text-primary">FREE</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600 dark:text-gray-400">Tax (estimated)</span>
+                            <span class="font-medium" id="summary-tax">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-[#e7f3ea] dark:border-[#1a2e1f] pt-4 mb-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold">Total</span>
+                            <span class="text-2xl font-bold text-primary" id="summary-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <a href="checkout.html" id="checkout-btn"
+                        class="w-full h-12 bg-primary hover:bg-primary/90 text-[#0d1b11] rounded-lg font-bold flex items-center justify-center gap-2 transition-all mb-3">
+                        <span class="material-symbols-outlined">shopping_cart_checkout</span>
+                        Proceed to Checkout
+                    </a>
+
+                    <a href="catalog.html"
+                        class="w-full h-12 bg-white dark:bg-surface-dark border border-[#e7f3ea] dark:border-[#1a2e1f] hover:bg-[#e7f3ea] dark:hover:bg-[#2a4030] rounded-lg font-bold flex items-center justify-center gap-2 transition-all">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white dark:bg-surface-dark border-t border-[#e7f3ea] dark:border-[#1a2e1f] py-10 mt-12">
+        <div class="max-w-[1280px] mx-auto px-4 md:px-10 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">shopping_cart</span>
+                <span class="font-bold text-lg">SuperShop</span>
+            </div>
+            <div class="text-sm text-gray-500">© 2024 SuperShop Inc.</div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        function renderCart() {
+            const items = cart.getItems();
+            const container = document.getElementById('cart-items-container');
+
+            if (items.length === 0) {
+                container.innerHTML = `
+            <div class="text-center py-12">
+                <span class="material-symbols-outlined text-6xl text-gray-300 mb-4 block">shopping_cart</span>
+                <h3 class="text-xl font-bold mb-2">Your cart is empty</h3>
+                <p class="text-gray-500 mb-6">Add some products to get started!</p>
+                <a href="catalog.html" class="inline-flex items-center gap-2 h-12 px-6 bg-primary hover:bg-primary/90 text-[#0d1b11] rounded-lg font-bold transition-all">
+                    <span class="material-symbols-outlined">storefront</span>
+                    Browse Products
+                </a>
+            </div>
+        `;
+                updateSummary();
+                return;
+            }
+
+            container.innerHTML = `
+        <div class="space-y-4">
+            ${items.map(item => `
+                <div class="flex gap-4 p-4 border border-[#e7f3ea] dark:border-[#1a2e1f] rounded-lg hover:shadow-md transition-shadow">
+                    <img src="${item.image || 'assets/placeholder.jpg'}" alt="${item.name}" class="w-24 h-24 object-cover rounded-lg bg-gray-100"/>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-lg mb-1">${item.name}</h3>
+                        <p class="text-sm text-gray-500 mb-2">In stock</p>
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center border border-[#e7f3ea] dark:border-[#1a2e1f] rounded-lg h-10">
+                                <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" class="px-3 h-full hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-[20px]">remove</span>
+                                </button>
+                                <span class="px-4 font-bold">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})" class="px-3 h-full hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-[20px]">add</span>
+                                </button>
+                            </div>
+                            <button onclick="removeItem(${item.id})" class="text-red-500 hover:text-red-600 text-sm font-medium flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px]">delete</span>
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xl font-bold text-primary">$${(item.price * item.quantity).toFixed(2)}</p>
+                        <p class="text-sm text-gray-500">$${item.price.toFixed(2)} each</p>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+
+            updateSummary();
+        }
+
+        function updateQuantity(productId, newQuantity) {
+            if (newQuantity < 1) {
+                removeItem(productId);
+                return;
+            }
+            cart.updateQuantity(productId, newQuantity);
+            renderCart();
+        }
+
+        function removeItem(productId) {
+            if (confirm('Remove this item from cart?')) {
+                cart.removeItem(productId);
+                renderCart();
+            }
+        }
+
+        function updateSummary() {
+            const items = cart.getItems();
+            const subtotal = cart.getTotal();
+            const tax = subtotal * 0.08; // 8% tax
+            const total = subtotal + tax;
+            const itemCount = cart.getItemCount();
+
+            document.getElementById('summary-item-count').textContent = itemCount;
+            document.getElementById('summary-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('summary-tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('summary-total').textContent = `$${total.toFixed(2)}`;
+
+            const checkoutBtn = document.getElementById('checkout-btn');
+            if (itemCount === 0) {
+                checkoutBtn.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                checkoutBtn.classList.remove('opacity-50', 'pointer-events-none');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+</body>
+
+</html>

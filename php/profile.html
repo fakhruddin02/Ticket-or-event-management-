@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>My Account - SuperShop</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec49",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102215",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2e20",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-[#0d1b11] dark:text-gray-100">
+    <!-- Top Navigation Bar -->
+    <header
+        class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-[#e7f3ea] dark:border-[#1e3b26] px-6 py-3 shadow-sm">
+        <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <a href="index.html" class="flex items-center gap-3 text-[#0d1b11] dark:text-white">
+                    <div class="size-8 text-primary">
+                        <span class="material-symbols-outlined text-3xl">shopping_cart</span>
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight">SuperShop</h2>
+                </a>
+                <nav class="hidden md:flex items-center gap-9">
+                    <a class="text-[#0d1b11] dark:text-gray-200 text-sm font-medium hover:text-primary transition-colors"
+                        href="catalog.html">Shop</a>
+                    <a class="text-[#0d1b11] dark:text-gray-200 text-sm font-medium hover:text-primary transition-colors"
+                        href="#">Deals</a>
+                    <a class="text-[#0d1b11] dark:text-gray-200 text-sm font-medium hover:text-primary transition-colors"
+                        href="admin.html">Admin</a>
+                </nav>
+            </div>
+            <div class="flex flex-1 justify-end gap-6 items-center">
+                <div class="hidden sm:flex relative w-full max-w-[320px]">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                        <span class="material-symbols-outlined text-primary/80">search</span>
+                    </div>
+                    <input
+                        class="block w-full p-2.5 pl-10 text-sm text-gray-900 bg-[#e7f3ea] dark:bg-[#1e3b26] dark:text-white rounded-lg border-none focus:ring-2 focus:ring-primary placeholder:text-gray-500"
+                        placeholder="Search for products..." type="text" />
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="cart.html" class="relative p-2 text-gray-600 dark:text-gray-300 hover:text-primary">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        <span class="absolute top-1 right-0 flex size-2.5">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                            <span class="relative inline-flex rounded-full size-2.5 bg-primary"></span>
+                        </span>
+                    </a>
+                    <div
+                        class="bg-primary/20 rounded-full size-10 flex items-center justify-center border-2 border-primary cursor-pointer">
+                        <span class="material-symbols-outlined text-primary">person</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex max-w-[1400px] w-full mx-auto p-6 gap-8">
+        <!-- Sidebar Navigation -->
+        <aside
+            class="hidden lg:flex flex-col w-72 shrink-0 bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-[#e7f3ea] dark:border-[#1e3b26] h-fit sticky top-24 p-5">
+            <div class="flex items-center gap-4 mb-8 pb-6 border-b border-[#e7f3ea] dark:border-[#1e3b26]">
+                <div
+                    class="bg-primary/20 rounded-full size-14 flex items-center justify-center border-2 border-primary">
+                    <span class="material-symbols-outlined text-primary text-3xl">person</span>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-[#0d1b11] dark:text-white text-lg font-bold" id="user-name">Guest User</h1>
+                    <p class="text-primary text-sm font-medium">Member</p>
+                </div>
+            </div>
+            <nav class="flex flex-col gap-2">
+                <a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-primary text-[#0d1b11] font-medium shadow-sm transition-all hover:opacity-90"
+                    href="#">
+                    <span class="material-symbols-outlined fill">dashboard</span>
+                    <span>Overview</span>
+                </a>
+                <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-[#0d1b11] dark:text-gray-300 hover:bg-[#e7f3ea] dark:hover:bg-[#1e3b26] transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                    <span>My Orders</span>
+                </a>
+                <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-[#0d1b11] dark:text-gray-300 hover:bg-[#e7f3ea] dark:hover:bg-[#1e3b26] transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>Address Book</span>
+                </a>
+                <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-[#0d1b11] dark:text-gray-300 hover:bg-[#e7f3ea] dark:hover:bg-[#1e3b26] transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined">person</span>
+                    <span>Account Details</span>
+                </a>
+                <div class="my-2 border-t border-[#e7f3ea] dark:border-[#1e3b26]"></div>
+                <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                    href="index.html">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col gap-8 min-w-0">
+            <!-- Welcome Header -->
+            <div class="flex flex-col md:flex-row justify-between items-end gap-4">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-black tracking-[-0.033em] text-[#0d1b11] dark:text-white mb-2">
+                        My Dashboard</h2>
+                    <p class="text-gray-600 dark:text-gray-400">Welcome back! Manage your orders and personal details.
+                    </p>
+                </div>
+                <a href="catalog.html"
+                    class="bg-[#e7f3ea] dark:bg-[#1e3b26] hover:bg-primary/20 text-primary dark:text-primary font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors">
+                    <span class="material-symbols-outlined">storefront</span>
+                    <span>Continue Shopping</span>
+                </a>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 border border-[#e7f3ea] dark:border-[#1e3b26] shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-gray-500">Total Orders</span>
+                        <span class="material-symbols-outlined text-primary">shopping_bag</span>
+                    </div>
+                    <p class="text-3xl font-bold text-[#0d1b11] dark:text-white" id="total-orders">0</p>
+                </div>
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 border border-[#e7f3ea] dark:border-[#1e3b26] shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-gray-500">Total Spent</span>
+                        <span class="material-symbols-outlined text-primary">payments</span>
+                    </div>
+                    <p class="text-3xl font-bold text-[#0d1b11] dark:text-white" id="total-spent">$0.00</p>
+                </div>
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 border border-[#e7f3ea] dark:border-[#1e3b26] shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-gray-500">Saved Addresses</span>
+                        <span class="material-symbols-outlined text-primary">location_on</span>
+                    </div>
+                    <p class="text-3xl font-bold text-[#0d1b11] dark:text-white">2</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                <!-- Recent Orders Column -->
+                <div class="xl:col-span-2 flex flex-col gap-6">
+                    <h3 class="text-xl font-bold text-[#0d1b11] dark:text-white flex items-center gap-2">
+                        <span class="material-symbols-outlined">history</span> Recent Orders
+                    </h3>
+                    <div
+                        class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-[#e7f3ea] dark:border-[#1e3b26] overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead
+                                    class="bg-[#f8fcf9] dark:bg-[#15261b] text-xs uppercase text-gray-500 dark:text-gray-400 font-semibold">
+                                    <tr>
+                                        <th class="px-6 py-4" scope="col">Order ID</th>
+                                        <th class="px-6 py-4" scope="col">Date</th>
+                                        <th class="px-6 py-4" scope="col">Items</th>
+                                        <th class="px-6 py-4 text-right" scope="col">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#e7f3ea] dark:divide-[#1e3b26]" id="orders-table">
+                                    <!-- Orders will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="px-6 py-4 border-t border-[#e7f3ea] dark:border-[#1e3b26] bg-[#f8fcf9] dark:bg-[#15261b] text-center"
+                            id="no-orders" style="display: none;">
+                            <p class="text-gray-500">No orders yet. <a href="catalog.html"
+                                    class="text-primary hover:underline">Start shopping!</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Side Widgets Column -->
+                <div class="flex flex-col gap-8">
+                    <!-- Quick Actions -->
+                    <div class="flex flex-col gap-4">
+                        <h3 class="text-xl font-bold text-[#0d1b11] dark:text-white flex items-center gap-2">
+                            <span class="material-symbols-outlined">bolt</span> Quick Actions
+                        </h3>
+                        <div class="flex flex-col gap-3">
+                            <a href="catalog.html"
+                                class="bg-primary hover:bg-primary/90 text-[#0d1b11] rounded-xl p-4 font-bold flex items-center justify-between transition-all shadow-sm">
+                                <span>Browse Products</span>
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </a>
+                            <a href="cart.html"
+                                class="bg-surface-light dark:bg-surface-dark hover:bg-[#e7f3ea] dark:hover:bg-[#1e3b26] rounded-xl p-4 font-medium flex items-center justify-between transition-all border border-[#e7f3ea] dark:border-[#1e3b26]">
+                                <span>View Cart</span>
+                                <span class="material-symbols-outlined">shopping_cart</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Account Info -->
+                    <div class="bg-gradient-to-br from-primary/20 to-primary/5 rounded-xl p-6 border border-primary/20">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="material-symbols-outlined text-primary text-3xl">verified</span>
+                            <div>
+                                <h4 class="font-bold text-[#0d1b11] dark:text-white">Member Since</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">January 2024</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-300">Thank you for being a valued SuperShop
+                            customer!</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer
+        class="border-t border-[#e7f3ea] dark:border-[#1e3b26] py-8 text-center text-sm text-gray-500 dark:text-gray-400 bg-surface-light dark:bg-surface-dark mt-12">
+        <div class="flex justify-center gap-6 mb-4">
+            <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+            <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+            <a class="hover:text-primary transition-colors" href="#">Help Center</a>
+        </div>
+        <p>© 2024 SuperShop. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        async function loadProfile() {
+            try {
+                // Load all sales
+                const sales = await SalesAPI.getAll();
+
+                // Calculate stats
+                const totalOrders = sales.length;
+                const totalSpent = sales.reduce((sum, sale) => sum + parseFloat(sale.total_amount || 0), 0);
+
+                document.getElementById('total-orders').textContent = totalOrders;
+                document.getElementById('total-spent').textContent = `$${totalSpent.toFixed(2)}`;
+
+                // Load recent orders (last 10)
+                const recentSales = sales.slice(0, 10);
+                const ordersTable = document.getElementById('orders-table');
+                const noOrders = document.getElementById('no-orders');
+
+                if (recentSales.length === 0) {
+                    noOrders.style.display = 'block';
+                } else {
+                    ordersTable.innerHTML = recentSales.map(sale => `
+                <tr class="hover:bg-gray-50 dark:hover:bg-[#1e3b26]/50 transition-colors">
+                    <td class="px-6 py-4 font-medium text-[#0d1b11] dark:text-white">#${sale.id}</td>
+                    <td class="px-6 py-4 text-gray-600 dark:text-gray-300">${new Date(sale.sale_date).toLocaleDateString()}</td>
+                    <td class="px-6 py-4 text-gray-600 dark:text-gray-300">${sale.item_count || 'N/A'} items</td>
+                    <td class="px-6 py-4 text-right font-medium text-primary">$${parseFloat(sale.total_amount).toFixed(2)}</td>
+                </tr>
+            `).join('');
+                }
+
+                // Set user name if available from last sale
+                if (sales.length > 0 && sales[0].customer_name && sales[0].customer_name !== 'Guest') {
+                    document.getElementById('user-name').textContent = sales[0].customer_name;
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                document.getElementById('no-orders').style.display = 'block';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProfile);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Products - SuperShop</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols_Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec49",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102215",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2e1f",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-[#0d1b11] dark:text-white font-display transition-colors duration-200">
+    <!-- TopNavBar -->
+    <div
+        class="sticky top-0 z-50 w-full bg-[#f8fcf9] dark:bg-background-dark border-b border-[#e7f3ea] dark:border-[#1a2e1f]">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-3">
+                <div class="layout-content-container flex flex-col w-full max-w-[1280px] flex-1">
+                    <header class="flex items-center justify-between whitespace-nowrap">
+                        <div class="flex items-center gap-8">
+                            <a href="index.html" class="flex items-center gap-4 text-[#0d1b11] dark:text-white">
+                                <div class="size-8 text-primary">
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 32px;">shopping_cart</span>
+                                </div>
+                                <h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">SuperShop</h2>
+                            </a>
+                            <label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+                                <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                                    <div
+                                        class="text-[#4c9a5f] flex border-none bg-[#e7f3ea] dark:bg-[#1a2e1f] items-center justify-center pl-4 rounded-l-lg border-r-0">
+                                        <span class="material-symbols-outlined text-[24px]">search</span>
+                                    </div>
+                                    <input id="search-input"
+                                        class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d1b11] dark:text-white focus:outline-0 focus:ring-0 border-none bg-[#e7f3ea] dark:bg-[#1a2e1f] focus:border-none h-full placeholder:text-[#4c9a5f] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal"
+                                        placeholder="Search products..." value="" />
+                                </div>
+                            </label>
+                        </div>
+                        <div class="flex flex-1 justify-end gap-4 md:gap-8">
+                            <div class="hidden lg:flex items-center gap-9">
+                                <a class="text-[#0d1b11] dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="catalog.html">Products</a>
+                                <a class="text-[#0d1b11] dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="#">Deals</a>
+                                <a class="text-[#0d1b11] dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="admin.html">Admin</a>
+                            </div>
+                            <div class="flex gap-2">
+                                <a href="cart.html"
+                                    class="flex items-center justify-center overflow-hidden rounded-lg h-10 bg-[#e7f3ea] dark:bg-[#1a2e1f] text-[#0d1b11] dark:text-white hover:bg-primary/20 dark:hover:bg-primary/20 transition-colors px-2.5">
+                                    <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+                                    <span class="ml-2 text-sm font-bold hidden sm:block">Cart (<span
+                                            id="cart-count">0</span>)</span>
+                                </a>
+                            </div>
+                        </div>
+                    </header>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="px-4 md:px-10 lg:px-40 py-5 flex justify-center">
+        <div class="w-full max-w-[1280px]">
+            <!-- Breadcrumbs -->
+            <div class="flex flex-wrap gap-2 px-4 py-2">
+                <a class="text-[#4c9a5f] dark:text-primary hover:underline text-sm font-medium leading-normal"
+                    href="index.html">Home</a>
+                <span class="text-[#4c9a5f] dark:text-primary text-sm font-medium leading-normal">/</span>
+                <span class="text-[#0d1b11] dark:text-gray-300 text-sm font-medium leading-normal">Products</span>
+            </div>
+
+            <!-- Headline -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between px-4 pt-4 pb-6">
+                <h1 class="text-[#0d1b11] dark:text-white tracking-light text-[32px] font-bold leading-tight">All
+                    Products</h1>
+                <div class="text-sm text-gray-500 dark:text-gray-400 mt-2 md:mt-0">Showing <span
+                        id="product-count">0</span> products</div>
+            </div>
+
+            <!-- Content Grid Layout -->
+            <div class="flex flex-col lg:flex-row gap-8 px-4">
+                <!-- Sidebar Filters -->
+                <aside class="w-full lg:w-1/4 shrink-0 flex flex-col gap-6">
+                    <!-- Categories Filter -->
+                    <div
+                        class="bg-surface-light dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-[#e7f3ea] dark:border-[#1a2e1f]">
+                        <h3 class="text-[#0d1b11] dark:text-white font-bold text-lg mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">category</span> Categories
+                        </h3>
+                        <div class="flex flex-col gap-3" id="category-filters">
+                            <!-- Categories will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Stock Status -->
+                    <div
+                        class="bg-surface-light dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-[#e7f3ea] dark:border-[#1a2e1f]">
+                        <h3 class="text-[#0d1b11] dark:text-white font-bold text-lg mb-4">Stock Status</h3>
+                        <div class="flex flex-col gap-3">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input
+                                    class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-5 w-5 bg-transparent stock-filter"
+                                    type="checkbox" value="in" />
+                                <span class="text-[#0d1b11] dark:text-gray-300">In Stock</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input
+                                    class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-5 w-5 bg-transparent stock-filter"
+                                    type="checkbox" value="low" />
+                                <span class="text-[#0d1b11] dark:text-gray-300">Low Stock</span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Product Listing Area -->
+                <div class="flex-1">
+                    <!-- Sorting & Layout Controls -->
+                    <div
+                        class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4 bg-surface-light dark:bg-surface-dark p-3 rounded-lg border border-[#e7f3ea] dark:border-[#1a2e1f]">
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <label class="text-sm font-medium whitespace-nowrap text-[#0d1b11] dark:text-gray-300">Sort
+                                By:</label>
+                            <div class="relative w-full sm:w-48">
+                                <select id="sort-select"
+                                    class="form-select w-full rounded-lg border-gray-200 dark:border-gray-700 bg-[#f8fcf9] dark:bg-black/20 text-[#0d1b11] dark:text-white text-sm focus:border-primary focus:ring-0 py-2 pl-3 pr-8">
+                                    <option value="name">Name</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="stock">Stock Level</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 mb-10" id="products-grid">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-surface-light dark:bg-surface-dark border-t border-[#e7f3ea] dark:border-[#1a2e1f] py-10">
+        <div class="layout-container px-4 md:px-10 lg:px-40 flex justify-center">
+            <div class="max-w-[1280px] w-full flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2 text-[#0d1b11] dark:text-white">
+                    <div class="size-6 text-primary">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                    </div>
+                    <span class="font-bold text-lg">SuperShop</span>
+                </div>
+                <div class="text-sm text-gray-500">© 2024 SuperShop Inc. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        let allProducts = [];
+        let filteredProducts = [];
+        let selectedCategories = [];
+        let selectedStockStatuses = [];
+
+        // Load products
+        async function loadProducts() {
+            try {
+                allProducts = await ProductsAPI.getAll();
+                filteredProducts = [...allProducts];
+                renderProducts();
+                updateProductCount();
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        }
+
+        // Load categories for filter
+        async function loadCategoryFilters() {
+            try {
+                const categories = await CategoriesAPI.getAll();
+                const container = document.getElementById('category-filters');
+
+                container.innerHTML = categories.map(cat => `
+            <label class="flex items-center gap-3 cursor-pointer group">
+                <input class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-5 w-5 bg-transparent category-filter" type="checkbox" value="${cat.id}"/>
+                <span class="text-[#0d1b11] dark:text-gray-300 group-hover:text-primary transition-colors">${cat.name}</span>
+                <span class="ml-auto text-xs text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-full">${cat.product_count || 0}</span>
+            </label>
+        `).join('');
+
+                // Add event listeners
+                document.querySelectorAll('.category-filter').forEach(checkbox => {
+                    checkbox.addEventListener('change', handleFilterChange);
+                });
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        // Handle filter changes
+        function handleFilterChange() {
+            selectedCategories = Array.from(document.querySelectorAll('.category-filter:checked')).map(cb => parseInt(cb.value));
+            selectedStockStatuses = Array.from(document.querySelectorAll('.stock-filter:checked')).map(cb => cb.value);
+
+            applyFilters();
+        }
+
+        // Apply filters
+        function applyFilters() {
+            filteredProducts = allProducts.filter(product => {
+                // Category filter
+                if (selectedCategories.length > 0 && !selectedCategories.includes(product.category_id)) {
+                    return false;
+                }
+
+                // Stock status filter
+                if (selectedStockStatuses.length > 0) {
+                    const stockStatus = product.stock_quantity > 10 ? 'in' : product.stock_quantity > 0 ? 'low' : 'out';
+                    if (!selectedStockStatuses.includes(stockStatus)) {
+                        return false;
+                    }
+                }
+
+                // Search filter
+                const searchTerm = document.getElementById('search-input').value.toLowerCase();
+                if (searchTerm && !product.name.toLowerCase().includes(searchTerm) && !product.description.toLowerCase().includes(searchTerm)) {
+                    return false;
+                }
+
+                return true;
+            });
+
+            sortProducts();
+            renderProducts();
+            updateProductCount();
+        }
+
+        // Sort products
+        function sortProducts() {
+            const sortBy = document.getElementById('sort-select').value;
+
+            switch (sortBy) {
+                case 'name':
+                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'price-low':
+                    filteredProducts.sort((a, b) => parseFloat(a.price) - parseFloat(b.price));
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => parseFloat(b.price) - parseFloat(a.price));
+                    break;
+                case 'stock':
+                    filteredProducts.sort((a, b) => b.stock_quantity - a.stock_quantity);
+                    break;
+            }
+        }
+
+        // Render products
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-12 text-gray-500">No products found</div>';
+                return;
+            }
+
+            grid.innerHTML = filteredProducts.map(product => {
+                const stockStatus = product.stock_quantity > 10 ? 'in' : product.stock_quantity > 0 ? 'low' : 'out';
+                const stockBadge = stockStatus === 'in' ?
+                    '<div class="absolute top-3 left-3 z-10 bg-primary text-[#0d1b11] text-xs font-bold px-2 py-1 rounded">In Stock</div>' :
+                    stockStatus === 'low' ?
+                        '<div class="absolute top-3 left-3 z-10 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded">Low Stock</div>' :
+                        '<div class="absolute top-3 left-3 z-10 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Out of Stock</div>';
+
+                return `
+            <div class="group bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden border border-[#e7f3ea] dark:border-[#1a2e1f] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <div class="relative aspect-square overflow-hidden bg-white flex items-center justify-center p-4">
+                    ${stockBadge}
+                    <img alt="${product.name}" class="object-contain w-full h-full group-hover:scale-105 transition-transform duration-500" src="${product.image_url || 'assets/placeholder.jpg'}"/>
+                </div>
+                <div class="p-4 flex flex-col flex-1">
+                    <h3 class="text-[#0d1b11] dark:text-white font-bold text-lg leading-tight mb-1 group-hover:text-primary transition-colors cursor-pointer">${product.name}</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">${product.description || 'Quality product'}</p>
+                    <div class="mt-auto flex items-center justify-between">
+                        <div>
+                            <span class="text-xl font-bold text-primary">$${parseFloat(product.price).toFixed(2)}</span>
+                        </div>
+                        <button onclick="addToCart(${product.id})" ${stockStatus === 'out' ? 'disabled' : ''} class="bg-primary hover:bg-[#0fd641] text-[#0d1b11] rounded-lg p-2.5 flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                            <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+            }).join('');
+        }
+
+        // Update product count
+        function updateProductCount() {
+            document.getElementById('product-count').textContent = filteredProducts.length;
+        }
+
+        // Add to cart
+        async function addToCart(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (product) {
+                cart.addItem(product, 1);
+                updateCartCount();
+            }
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const count = cart.getItemCount();
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+            loadCategoryFilters();
+            updateCartCount();
+
+            // Event listeners
+            document.getElementById('search-input').addEventListener('input', applyFilters);
+            document.getElementById('sort-select').addEventListener('change', () => {
+                sortProducts();
+                renderProducts();
+            });
+            document.querySelectorAll('.stock-filter').forEach(checkbox => {
+                checkbox.addEventListener('change', handleFilterChange);
+            });
+        });
+    </script>
+</body>
+
+</html>
